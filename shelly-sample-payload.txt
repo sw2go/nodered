@@ -1,0 +1,13 @@
+samplePayload = {
+    "src":"shellyplus1-083af201c7f4",
+    "dst":"shellyplus1-083af201c7f4/events",
+    "method":"NotifyStatus",
+    "params": {
+        "ts":1704815950.14,
+        "switch:0":{
+            "id":0,
+            "output":false,
+            "source":"MQTT"            
+        }        
+    }   
+}
