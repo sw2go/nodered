@@ -14,6 +14,7 @@ docker rm    mynored                  ... remove container
 
 docker exec -it mynored sh            ... bash into running local container
 
+If additional nodes are required, add them to the packages.json
 
 Azure
 -----
@@ -46,7 +47,7 @@ NODERED_USER_PW_HASH                  ... Passwort-Hash
 
 How to create a Password-Hash (for use in environment variables or directly in Docker/settings.json)
 -----------------------------
-Container lokal starten
+run container locally
 cd /usr/src/node-red
 node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 8));" your-password-here
 
@@ -54,12 +55,49 @@ node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 8));" your-pa
 Node-RED
 --------
 
-After initial setup in Azure or when running locally login as admin
-and Import a file from ./Flows 
-if some nodes already exist select "view nodes ..." and if the existing ones are only config nodes leave them unchecked and just "Import selected"
-check if connection credentials are set i.e. to HiveMQ
-When exporting select "all flows"
+After initial setup in Azure or when running locally
+- login as admin
+- import a file from ./Flows 
+- if some nodes already exist select "view nodes ..." and if the existing ones are only config nodes leave them unchecked and just "Import selected"
+- check if connection credentials are set i.e. to HiveMQ
+- When exporting select "all flows"
 
 
+GSheet-Node usage
+-----------------
+1. Create a Google Cloud Project
+- Go to the Google Cloud Console.
+- Click “Select Project” → “New Project” → give it a name → click “Create”.
+2. Enable Required APIs
+- In the left sidebar, go to “APIs & Services” → “Library”.
+- Search for and enable:
+- Google Sheets API
+- Google Drive API (needed for file access)
+3. Create a Service Account
+- Go to “APIs & Services” → “Credentials”.
+- Click “Create Credentials” → “Service Account”.
+- Fill in a name (e.g., node-red-sheets-bot) and description.
+- Click “Create and Continue”.
+- Assign a role like Editor (or just skip if you’ll manage permissions manually).
+- Click “Done”.
+4. Generate a JSON Key
+- In the Service Accounts list, click your new account.
+- Go to the “Keys” tab → click “Add Key” → “Create new key”.
+- Choose JSON → click Create.
+- Download the JSON file — this is your credentials file.
+5. Share the Google Sheet with the Service Account
+- Open your Google Sheet.
+- Click “Share”.
+- Paste the service account’s email address (found in the JSON file, usually like your-bot@your-project.iam.gserviceaccount.com).
+- Give it Editor access.
 
-
+- In Node-RED create a GSheet Node (requires "node-red-contrib-google-sheets" in package.json)
+  Creds:  Paste the content of the JSON Key file (with the Google Service-Account Credentials)
+  Method: Append Row
+  SpreadsheetID: see url-segment after https://docs.google.com/spreadsheets/d/
+  Cells: Name of the Spreadsheet-Tab
+- In Node-RED create a Function Node to write to the GSheet Node
+  Sample to log the incoming payload to Sheet with 2 columns: 
+  msg.payload = [ new Date().toISOString(), msg.payload ];
+  return msg;
+   

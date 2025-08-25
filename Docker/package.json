@@ -3,7 +3,8 @@
     "description": "A Slim Node-RED Docker Image running on Alpine Container",
     "dependencies": {
         "node-red": ">=2.2.0",
-        "node-red-dashboard": "*"
+        "node-red-dashboard": "*",
+        "node-red-contrib-google-sheets": "*"
     },
     "scripts": {
         "start": "node $NODE_OPTIONS node_modules/node-red/red.js $FLOWS --userDir=/home --settings=settings-from-image.js"

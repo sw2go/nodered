@@ -1,0 +1,607 @@
+[
+    {
+        "id": "cea1c9b703819873",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "544b1b233875e325",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "false",
+            "dateFormat": "DD.MM.YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "57097b314a4a8a75",
+        "type": "ui_tab",
+        "name": "Tab 1",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": true
+    },
+    {
+        "id": "77fd4c666130ba22",
+        "type": "ui_group",
+        "name": "Relais",
+        "tab": "57097b314a4a8a75",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d45005d74a62e4a6",
+        "type": "tls-config",
+        "name": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "06fa41b9f8478252",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "4ac8b8f94b8249b58a194879e510413f.s2.eu.hivemq.cloud",
+        "port": "8883",
+        "tls": "d45005d74a62e4a6",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "sessionExpiry": ""
+    },
+    {
+        "id": "dad6e9b6be4abe39",
+        "type": "ui_spacer",
+        "z": "cea1c9b703819873",
+        "name": "spacer",
+        "group": "77fd4c666130ba22",
+        "order": 6,
+        "width": 1,
+        "height": 1
+    },
+    {
+        "id": "29802bc7f34df9cf",
+        "type": "gauth",
+        "name": "node-red-sheets@node-red-access-470111.iam.gserviceaccount.com"
+    },
+    {
+        "id": "5a7140c5338a54df",
+        "type": "ui_button",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "group": "77fd4c666130ba22",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "On",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "{ \"method\":\"Switch.Set\", \"params\": { \"id\":0, \"on\":true } }",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 670,
+        "y": 240,
+        "wires": [
+            [
+                "6a0b94ac12594482"
+            ]
+        ]
+    },
+    {
+        "id": "6a0b94ac12594482",
+        "type": "mqtt out",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "topic": "shellyplus1-083af201c7f4/rpc",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "06fa41b9f8478252",
+        "x": 900,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "601d3877ef7c0b72",
+        "type": "mqtt in",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "topic": "shellyplus1-083af201c7f4/events/rpc",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "06fa41b9f8478252",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "83cbe516819ce73a",
+                "3da0fabf6d80c68f",
+                "7625a0dfa5955414",
+                "10b3843852377dbe"
+            ]
+        ]
+    },
+    {
+        "id": "0b7a978f6c89b705",
+        "type": "delay",
+        "z": "cea1c9b703819873",
+        "name": "Delay",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 550,
+        "y": 300,
+        "wires": [
+            [
+                "c64c377a478132e1"
+            ]
+        ]
+    },
+    {
+        "id": "83cbe516819ce73a",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "is on?",
+        "func": "const shelly = JSON.parse(msg.payload);\n\nconst result = shelly.params ? shelly.params : shelly.result;\n\n\n// when Trigger-Mode and output is on\nif ( flow.get(\"MODE\") === \"0\" && result['switch:0']?.output === true) {\n    return msg;\n} \nreturn null;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 300,
+        "wires": [
+            [
+                "0b7a978f6c89b705"
+            ]
+        ]
+    },
+    {
+        "id": "95ad75258680728b",
+        "type": "ui_text",
+        "z": "cea1c9b703819873",
+        "group": "77fd4c666130ba22",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Istwert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 670,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "3da0fabf6d80c68f",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "on/off text",
+        "func": "const shelly = JSON.parse(msg.payload);\n\nconst result = shelly.params ? shelly.params : shelly.result;\n\nif (result['switch:0']) {\n    return { payload: result['switch:0'].output ? \"ON\" : \"OFF\" };\n} else {\n    return msg.payload;\n}\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 380,
+        "wires": [
+            [
+                "95ad75258680728b"
+            ]
+        ]
+    },
+    {
+        "id": "2359fc1ba03f2cd4",
+        "type": "ui_dropdown",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "label": "Mode",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "77fd4c666130ba22",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Trigger",
+                "value": "0",
+                "type": "str"
+            },
+            {
+                "label": "Switch",
+                "value": "1",
+                "type": "str"
+            },
+            {
+                "label": "Timer",
+                "value": "2",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 350,
+        "y": 40,
+        "wires": [
+            [
+                "3327b8834f3c2e8e"
+            ]
+        ]
+    },
+    {
+        "id": "653239869a070558",
+        "type": "inject",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.0",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 90,
+        "y": 40,
+        "wires": [
+            [
+                "03e971da7045b40b"
+            ]
+        ]
+    },
+    {
+        "id": "c64c377a478132e1",
+        "type": "ui_button",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "group": "77fd4c666130ba22",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "label": "Off",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "{ \"method\":\"Switch.Set\", \"params\": { \"id\":0, \"on\":false } }",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 670,
+        "y": 300,
+        "wires": [
+            [
+                "6a0b94ac12594482"
+            ]
+        ]
+    },
+    {
+        "id": "06681c1441fee3e5",
+        "type": "ui_button",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "group": "77fd4c666130ba22",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "label": "Refresh",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "{\"id\":123, \"src\":\"refresh\", \"method\":\"Shelly.GetStatus\"}",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 660,
+        "y": 180,
+        "wires": [
+            [
+                "6a0b94ac12594482"
+            ]
+        ]
+    },
+    {
+        "id": "ac49f7861f5aa36f",
+        "type": "mqtt in",
+        "z": "cea1c9b703819873",
+        "name": "",
+        "topic": "refresh/rpc",
+        "qos": "2",
+        "datatype": "utf8",
+        "broker": "06fa41b9f8478252",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 300,
+        "wires": [
+            [
+                "3da0fabf6d80c68f",
+                "83cbe516819ce73a",
+                "10b3843852377dbe"
+            ]
+        ]
+    },
+    {
+        "id": "7625a0dfa5955414",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "is mqtt connected?",
+        "func": "const shelly = JSON.parse(msg.payload);\n\nif (shelly?.params?.mqtt?.connected) {\n    return msg;\n} \n\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 180,
+        "wires": [
+            [
+                "06681c1441fee3e5"
+            ]
+        ]
+    },
+    {
+        "id": "7de2af23612cfcb5",
+        "type": "comment",
+        "z": "cea1c9b703819873",
+        "name": "refresh/rpc topic",
+        "info": "This topic gets the response of the Shelly.GetStatus message with triggered by the \"Refresh\" button",
+        "x": 100,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "3327b8834f3c2e8e",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "Set Mode",
+        "func": "flow.set(\"MODE\", msg.payload);\nmsg.payload = flow.get(\"MODE\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 40,
+        "wires": [
+            [
+                "06681c1441fee3e5"
+            ]
+        ]
+    },
+    {
+        "id": "03e971da7045b40b",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "Get Mode",
+        "func": "let mode = flow.get(\"MODE\");\n\nswitch (mode) {\n  case \"0\":\n  case \"1\":\n  case \"2\":\n    break;\n  default:  // ensure \n    mode = \"0\";\n}\n\nmsg.payload = mode;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 40,
+        "wires": [
+            [
+                "2359fc1ba03f2cd4"
+            ]
+        ]
+    },
+    {
+        "id": "0f1489821eb5c29d",
+        "type": "GSheet",
+        "z": "cea1c9b703819873",
+        "creds": "29802bc7f34df9cf",
+        "method": "append",
+        "action": "",
+        "sheet": "1IPopFBQozU7NnMHSaaLfJQ7p9a9k7fGQQNP31cY7SNE",
+        "cells": "Log",
+        "flatten": false,
+        "name": "",
+        "x": 630,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "10b3843852377dbe",
+        "type": "function",
+        "z": "cea1c9b703819873",
+        "name": "log row",
+        "func": "msg.payload = [new Date().toISOString(), msg.payload ];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 520,
+        "wires": [
+            [
+                "0f1489821eb5c29d"
+            ]
+        ]
+    },
+    {
+        "id": "4db22311b55f937c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-google-sheets": "1.1.2"
+        }
+    }
+]

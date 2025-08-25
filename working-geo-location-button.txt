@@ -1,0 +1,74 @@
+<button onclick="getLocation()">📍 Get My Location</button>
+<p id="location"></p>
+
+<script>
+(function(scope) {
+  window.getLocation = function() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        document.getElementById("location").innerText = `Latitude: ${lat}, Longitude: ${lon}`;
+        
+        // Send to Node-RED
+        scope.send({
+          payload: {
+            latitude: lat,
+            longitude: lon,
+            accuracy: position.coords.accuracy
+          }
+        });
+      }, function(error) {
+        scope.send({ payload: `Error: ${error.message}` });
+      });
+    } else {
+      document.getElementById("location").innerText = "Geolocation not supported.";
+      scope.send({ payload: "Geolocation not supported." });
+    }
+  };
+})(scope);
+</script>
+
+
+.... oder 
+
+
+<p id="location" style="display:none;"></p>
+
+<script>
+(function(scope) {
+  scope.$watch('msg', function(msg) {
+    if (msg && msg.topic) {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          document.getElementById("location").innerText = `Latitude: ${lat}, Longitude: ${lon}`;
+          scope.send({
+            payload: {
+              latitude: lat,
+              longitude: lon,
+              accuracy: position.coords.accuracy
+            }
+          });
+        }, function(error) {
+          scope.send({ payload: `Error: ${error.message}` });
+        });
+      } else {
+        scope.send({ payload: "Geolocation not supported." });
+      }
+    }
+  });
+})(scope);
+</script>
+
+
+
+
+
+
+
+
+
+
+
