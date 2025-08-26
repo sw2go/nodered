@@ -95,7 +95,7 @@ GSheet-Node usage
   Creds:  Paste the content of the JSON Key file (with the Google Service-Account Credentials)
   Method: Append Row
   SpreadsheetID: see url-segment after https://docs.google.com/spreadsheets/d/
-  Cells: Name of the Spreadsheet-Tab
+  Cells: Name of the Spreadsheet-Tab and first cell to start from: i.e. Sheet1!A1
 - In Node-RED create a Function Node to write to the GSheet Node
   Sample to log the incoming payload to Sheet with 2 columns: 
   msg.payload = [ new Date().toISOString(), msg.payload ];

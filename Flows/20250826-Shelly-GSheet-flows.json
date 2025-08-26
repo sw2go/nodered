@@ -566,7 +566,7 @@
         "method": "append",
         "action": "",
         "sheet": "1IPopFBQozU7NnMHSaaLfJQ7p9a9k7fGQQNP31cY7SNE",
-        "cells": "Log",
+        "cells": "Log!A2",
         "flatten": false,
         "name": "",
         "x": 630,
@@ -596,7 +596,7 @@
         ]
     },
     {
-        "id": "4db22311b55f937c",
+        "id": "6568286ef2f7bb99",
         "type": "global-config",
         "env": [],
         "modules": {
